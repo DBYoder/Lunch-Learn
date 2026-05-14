@@ -1,0 +1,56 @@
+[
+  {
+    "raceId": 1,
+    "raceName": "Spring Thaw 5K 1997",
+    "date": "May 16, 1997",
+    "results": [
+      { "place": 1,  "name": "D. Hartley",  "bib": 101, "time": "0:17:42", "pace": "3:32/km", "cat": "M30-39", "catPlace": 1 },
+      { "place": 2,  "name": "K. Petrov",   "bib": 44,  "time": "0:18:21", "pace": "3:40/km", "cat": "M20-29", "catPlace": 1 },
+      { "place": 3,  "name": "S. Chen",     "bib": 208, "time": "0:19:05", "pace": "3:49/km", "cat": "F25-29", "catPlace": 1 },
+      { "place": 4,  "name": "B. Owusu",    "bib": 77,  "time": "0:19:44", "pace": "3:57/km", "cat": "M40-49", "catPlace": 1 },
+      { "place": 5,  "name": "L. Martinez", "bib": 132, "time": "0:20:11", "pace": "4:02/km", "cat": "F30-39", "catPlace": 1 },
+      { "place": 6,  "name": "P. Walsh",    "bib": 55,  "time": "0:20:58", "pace": "4:12/km", "cat": "M20-29", "catPlace": 2 },
+      { "place": 7,  "name": "A. Kowalski", "bib": 89,  "time": "0:21:33", "pace": "4:19/km", "cat": "M50-59", "catPlace": 1 },
+      { "place": 8,  "name": "R. Singh",    "bib": 164, "time": "0:22:10", "pace": "4:26/km", "cat": "M30-39", "catPlace": 2 },
+      { "place": 9,  "name": "N. Adeyemi",  "bib": 201, "time": "0:22:47", "pace": "4:33/km", "cat": "F20-29", "catPlace": 2 },
+      { "place": 10, "name": "T. Bjornsen", "bib": 17,  "time": "0:23:04", "pace": "4:37/km", "cat": "M60+",   "catPlace": 1 },
+      { "place": 11, "name": "H. Yamamoto", "bib": 143, "time": "0:23:29", "pace": "4:42/km", "cat": "F30-39", "catPlace": 2 },
+      { "place": 12, "name": "C. Dubois",   "bib": 66,  "time": "0:24:01", "pace": "4:48/km", "cat": "M40-49", "catPlace": 2 },
+      { "place": 13, "name": "E. Novak",    "bib": 188, "time": "0:24:55", "pace": "4:59/km", "cat": "M30-39", "catPlace": 3 },
+      { "place": 14, "name": "V. Osei",     "bib": 112, "time": "0:25:38", "pace": "5:08/km", "cat": "F40-49", "catPlace": 1 },
+      { "place": 15, "name": "M. Okafor",   "bib": 37,  "time": "0:26:11", "pace": "5:14/km", "cat": "M20-29", "catPlace": 3 }
+    ]
+  },
+  {
+    "raceId": 2,
+    "raceName": "Ridge Runner 10K 1997",
+    "date": "Jun 8, 1997",
+    "results": [
+      { "place": 1,  "name": "S. Chen",     "bib": 208, "time": "0:44:08", "pace": "4:25/km", "cat": "F25-29", "catPlace": 1 },
+      { "place": 2,  "name": "M. Okafor",   "bib": 37,  "time": "0:45:22", "pace": "4:32/km", "cat": "M20-29", "catPlace": 1 },
+      { "place": 3,  "name": "D. Hartley",  "bib": 101, "time": "0:46:01", "pace": "4:36/km", "cat": "M30-39", "catPlace": 1 },
+      { "place": 4,  "name": "J. Vasquez",  "bib": 55,  "time": "0:46:55", "pace": "4:42/km", "cat": "M30-39", "catPlace": 2 },
+      { "place": 5,  "name": "B. Owusu",    "bib": 77,  "time": "0:48:19", "pace": "4:50/km", "cat": "M40-49", "catPlace": 1 },
+      { "place": 6,  "name": "L. Martinez", "bib": 132, "time": "0:49:44", "pace": "4:58/km", "cat": "F30-39", "catPlace": 1 },
+      { "place": 7,  "name": "T. Bjornsen", "bib": 17,  "time": "0:51:08", "pace": "5:07/km", "cat": "M60+",   "catPlace": 1 },
+      { "place": 8,  "name": "A. Kowalski", "bib": 89,  "time": "0:52:33", "pace": "5:15/km", "cat": "M50-59", "catPlace": 1 },
+      { "place": 9,  "name": "R. Singh",    "bib": 164, "time": "0:54:01", "pace": "5:24/km", "cat": "M30-39", "catPlace": 3 },
+      { "place": 10, "name": "K. Petrov",   "bib": 44,  "time": "0:55:47", "pace": "5:35/km", "cat": "M20-29", "catPlace": 2 }
+    ]
+  },
+  {
+    "raceId": 3,
+    "raceName": "Winter Classic 10K 1997",
+    "date": "Dec 6, 1997",
+    "results": [
+      { "place": 1, "name": "T. Bjornsen", "bib": 17,  "time": "0:46:30", "pace": "4:39/km", "cat": "M60+",   "catPlace": 1 },
+      { "place": 2, "name": "J. Vasquez",  "bib": 55,  "time": "0:47:12", "pace": "4:43/km", "cat": "M30-39", "catPlace": 1 },
+      { "place": 3, "name": "S. Chen",     "bib": 208, "time": "0:48:05", "pace": "4:49/km", "cat": "F25-29", "catPlace": 1 },
+      { "place": 4, "name": "D. Hartley",  "bib": 101, "time": "0:48:55", "pace": "4:54/km", "cat": "M30-39", "catPlace": 2 },
+      { "place": 5, "name": "N. Adeyemi",  "bib": 201, "time": "0:50:22", "pace": "5:02/km", "cat": "F20-29", "catPlace": 1 },
+      { "place": 6, "name": "B. Owusu",    "bib": 77,  "time": "0:51:40", "pace": "5:10/km", "cat": "M40-49", "catPlace": 1 },
+      { "place": 7, "name": "L. Martinez", "bib": 132, "time": "0:53:11", "pace": "5:19/km", "cat": "F30-39", "catPlace": 1 },
+      { "place": 8, "name": "M. Okafor",   "bib": 37,  "time": "0:54:30", "pace": "5:27/km", "cat": "M20-29", "catPlace": 1 }
+    ]
+  }
+]

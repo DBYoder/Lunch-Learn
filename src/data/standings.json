@@ -1,0 +1,10 @@
+[
+  { "rank": 1, "name": "S. Chen",      "points": 340, "races": 3, "bestTime": "0:44:08", "badge": "🥇" },
+  { "rank": 2, "name": "D. Hartley",   "points": 320, "races": 3, "bestTime": "0:17:42", "badge": "🥈" },
+  { "rank": 3, "name": "J. Vasquez",   "points": 290, "races": 2, "bestTime": "0:46:55", "badge": "🥉" },
+  { "rank": 4, "name": "M. Okafor",    "points": 275, "races": 3, "bestTime": "0:45:22", "badge": "" },
+  { "rank": 5, "name": "B. Owusu",     "points": 260, "races": 3, "bestTime": "0:48:19", "badge": "" },
+  { "rank": 6, "name": "L. Martinez",  "points": 245, "races": 3, "bestTime": "0:49:44", "badge": "" },
+  { "rank": 7, "name": "T. Bjornsen",  "points": 240, "races": 3, "bestTime": "0:46:30", "badge": "" },
+  { "rank": 8, "name": "A. Kowalski",  "points": 210, "races": 2, "bestTime": "0:52:33", "badge": "" }
+]
