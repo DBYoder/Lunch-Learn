@@ -21,9 +21,9 @@ app.use('/api', adminRoute)
 // Health check
 app.get('/api/health', (_req, res) => res.json({ ok: true }))
 
-// Serve Vite build in production only
-// (in dev, Vite runs separately on its own port and proxies /api here)
-if (process.env.NODE_ENV === 'production') {
+// Serve Vite build whenever a dist/ folder exists
+// (in dev, run `npm run dev` instead — Vite runs on its own port and proxies /api here)
+if (process.env.NODE_ENV !== 'development') {
   const distPath = path.join(__dirname, '../dist')
   app.use(express.static(distPath))
   app.get('*', (_req, res) => res.sendFile(path.join(distPath, 'index.html')))
