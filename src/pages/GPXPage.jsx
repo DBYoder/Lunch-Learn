@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { RACES as races } from '../data'
+import { useState, useEffect } from 'react'
 import { BEVEL_RAISED, BEVEL_SUNKEN } from '../constants'
 import PageHeader from '../components/PageHeader'
 import Panel from '../components/Panel'
@@ -7,9 +6,18 @@ import ProgressBar from '../components/ProgressBar'
 import Btn from '../components/Btn'
 
 export default function GPXPage({ defaultRaceId }) {
+  const [races, setRaces] = useState(null)
   const [downloading, setDownloading] = useState(null)
   const [downloaded, setDownloaded] = useState([])
   const [progress, setProgress] = useState({})
+
+  useEffect(() => {
+    fetch('/api/races').then(r => r.json()).then(setRaces).catch(() => setRaces([]))
+  }, [])
+
+  if (!races) return (
+    <div style={{ padding: 40, textAlign: 'center', fontFamily: 'var(--font)', fontSize: 11 }}>⏳ Loading...</div>
+  )
 
   const handleDownload = (raceId) => {
     if (downloaded.includes(raceId)) return

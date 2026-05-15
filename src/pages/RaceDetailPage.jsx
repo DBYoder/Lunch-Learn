@@ -1,6 +1,5 @@
-import { useState, useContext } from 'react'
+import { useState, useEffect, useContext } from 'react'
 import { AppCtx } from '../contexts'
-import { RACES as races } from '../data'
 import { BEVEL_RAISED, BEVEL_SUNKEN } from '../constants'
 import PageHeader from '../components/PageHeader'
 import ProgressBar from '../components/ProgressBar'
@@ -190,8 +189,19 @@ function DetailRecords({ race }) {
 }
 
 export default function RaceDetailPage({ raceId, onNavigate }) {
-  const race = races.find(r => r.id === raceId) || races[0]
+  const [race, setRace] = useState(null)
   const [tab, setTab] = useState('info')
+
+  useEffect(() => {
+    fetch(`/api/races/${raceId}`)
+      .then(r => r.json())
+      .then(setRace)
+      .catch(() => setRace(null))
+  }, [raceId])
+
+  if (!race) return (
+    <div style={{ padding: 40, textAlign: 'center', fontFamily: 'var(--font)', fontSize: 11 }}>⏳ Loading...</div>
+  )
   const tabs = ['info', 'course', 'rules', 'records']
 
   return (

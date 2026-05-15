@@ -1,6 +1,5 @@
-import { useState, useContext } from 'react'
+import { useState, useEffect, useContext } from 'react'
 import { AppCtx } from '../contexts'
-import { RACES as races } from '../data'
 import { BEVEL_RAISED, BEVEL_SUNKEN } from '../constants'
 import PageHeader from '../components/PageHeader'
 import ProgressBar from '../components/ProgressBar'
@@ -73,7 +72,17 @@ function RaceCard({ race, onNavigate }) {
 }
 
 export default function UpcomingPage({ onNavigate }) {
+  const [races, setRaces] = useState(null)
   const [filter, setFilter] = useState('all')
+
+  useEffect(() => {
+    fetch('/api/races').then(r => r.json()).then(setRaces).catch(() => setRaces([]))
+  }, [])
+
+  if (!races) return (
+    <div style={{ padding: 40, textAlign: 'center', fontFamily: 'var(--font)', fontSize: 11 }}>⏳ Loading...</div>
+  )
+
   const filtered = races.filter(r => filter === 'all' || r.status === filter)
 
   return (

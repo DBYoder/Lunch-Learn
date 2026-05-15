@@ -1,6 +1,5 @@
 import { useState, useEffect, useContext } from 'react'
 import { AppCtx } from '../contexts'
-import { RACES as races, NEWS as news, SERIES_STANDINGS as standings } from '../data'
 import { BEVEL_RAISED, BEVEL_SUNKEN } from '../constants'
 import Panel from '../components/Panel'
 import Marquee from '../components/Marquee'
@@ -70,11 +69,27 @@ export default function HomePage({ onNavigate }) {
   const { from, to, marqueeSpeed } = useContext(AppCtx)
   const [count] = useState(14872 + Math.floor(Math.random() * 50))
   const [newsIdx, setNewsIdx] = useState(0)
+  const [races, setRaces]         = useState(null)
+  const [news, setNews]           = useState(null)
+  const [standings, setStandings] = useState(null)
 
   useEffect(() => {
-    const id = setInterval(() => setNewsIdx(i => news.length > 0 ? (i + 1) % news.length : 0), 4000)
+    Promise.all([
+      fetch('/api/races').then(r => r.json()),
+      fetch('/api/news').then(r => r.json()),
+      fetch('/api/standings').then(r => r.json()),
+    ]).then(([r, n, s]) => { setRaces(r); setNews(n); setStandings(s) })
+      .catch(() => { setRaces([]); setNews([]); setStandings([]) })
+  }, [])
+
+  useEffect(() => {
+    const id = setInterval(() => setNewsIdx(i => news && news.length > 0 ? (i + 1) % news.length : 0), 4000)
     return () => clearInterval(id)
-  }, [news.length])
+  }, [news && news.length])
+
+  if (!races || !news || !standings) return (
+    <div style={{ padding: 40, textAlign: 'center', fontFamily: 'var(--font)', fontSize: 11 }}>⏳ Loading...</div>
+  )
 
   const nextRace = races.find(r => r.status === 'open')
 

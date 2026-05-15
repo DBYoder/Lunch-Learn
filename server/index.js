@@ -6,6 +6,7 @@ import cors from 'cors'
 import { initDb } from './db.js'
 import registerRoute from './routes/register.js'
 import adminRoute from './routes/admin.js'
+import publicRoute from './routes/public.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
@@ -17,6 +18,7 @@ app.use(express.json())
 // API routes
 app.use('/api', registerRoute)
 app.use('/api', adminRoute)
+app.use('/api', publicRoute)
 
 // Health check
 app.get('/api/health', (_req, res) => res.json({ ok: true }))

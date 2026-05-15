@@ -1,6 +1,5 @@
-import { useState, useContext } from 'react'
+import { useState, useEffect, useContext } from 'react'
 import { AppCtx } from '../contexts'
-import { RACES as races } from '../data'
 import { BEVEL_RAISED, BEVEL_SUNKEN } from '../constants'
 import PageHeader from '../components/PageHeader'
 import Panel from '../components/Panel'
@@ -24,6 +23,7 @@ function FormField({ label, error, children }) {
 
 export default function SignUpPage({ defaultRaceId, onNavigate }) {
   const { from } = useContext(AppCtx)
+  const [races, setRaces] = useState(null)
   const [raceId, setRaceId] = useState(defaultRaceId || 1)
   const [step, setStep] = useState(1)
   const [form, setForm] = useState({
@@ -35,6 +35,14 @@ export default function SignUpPage({ defaultRaceId, onNavigate }) {
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState(null)
+
+  useEffect(() => {
+    fetch('/api/races').then(r => r.json()).then(setRaces).catch(() => setRaces([]))
+  }, [])
+
+  if (!races) return (
+    <div style={{ padding: 40, textAlign: 'center', fontFamily: 'var(--font)', fontSize: 11 }}>⏳ Loading...</div>
+  )
 
   const selectedRace = races.find(r => r.id === parseInt(raceId))
   const update = (k, v) => setForm(f => ({ ...f, [k]: v }))

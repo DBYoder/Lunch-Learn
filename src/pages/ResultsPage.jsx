@@ -1,6 +1,5 @@
-import { useState, useContext } from 'react'
+import { useState, useEffect, useContext } from 'react'
 import { AppCtx } from '../contexts'
-import { RESULTS_DATA as results, SERIES_STANDINGS as standings } from '../data'
 import { BEVEL_RAISED, BEVEL_SUNKEN } from '../constants'
 import PageHeader from '../components/PageHeader'
 import Table from '../components/Table'
@@ -8,11 +7,25 @@ import Btn from '../components/Btn'
 
 export default function ResultsPage({ onNavigate }) {
   const { from } = useContext(AppCtx)
+  const [results, setResults]     = useState(null)
+  const [standings, setStandings] = useState(null)
   const [selectedRace, setSelectedRace] = useState(0)
   const [sortCol, setSortCol] = useState(0)
   const [sortAsc, setSortAsc] = useState(true)
   const [catFilter, setCatFilter] = useState('all')
   const [view, setView] = useState('results')
+
+  useEffect(() => {
+    Promise.all([
+      fetch('/api/results').then(r => r.json()),
+      fetch('/api/standings').then(r => r.json()),
+    ]).then(([res, sta]) => { setResults(res); setStandings(sta) })
+      .catch(() => { setResults([]); setStandings([]) })
+  }, [])
+
+  if (!results || !standings) return (
+    <div style={{ padding: 40, textAlign: 'center', fontFamily: 'var(--font)', fontSize: 11 }}>⏳ Loading...</div>
+  )
 
   const race = results[Math.min(selectedRace, results.length - 1)]
   const cats = ['all', ...new Set(race.results.map(r => r.cat))]
@@ -110,7 +123,7 @@ export default function ResultsPage({ onNavigate }) {
               </table>
             </div>
             <div style={{ fontSize: 10, fontFamily: 'var(--font)', color: '#808080', marginTop: 4 }}>
-              {filtered.length} finishers · {race.date} · Click column headers to sort
+              {filtered.length} finishers · {race.raceDate} · Click column headers to sort
             </div>
           </div>
         )}
